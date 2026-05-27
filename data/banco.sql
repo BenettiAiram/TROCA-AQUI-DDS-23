@@ -1,5 +1,5 @@
 -- Deleta o banco de dados 
-DROP DATABASE sistema_trocas;
+DROP DATABASE IF EXISTS sistema_trocas;
 
 -- Cria o banco de dados sistema_trocas
 CREATE DATABASE IF NOT EXISTS sistema_trocas;
@@ -86,4 +86,4 @@ VALUES(
 
 
 
-
+	

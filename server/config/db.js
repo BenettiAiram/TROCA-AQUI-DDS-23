@@ -1,19 +1,18 @@
-// Importa o módulo mysql para conectar ao banco
+// importa o modulo mysql para conectar ao banco
 const mysql = require("mysql2/promise")
 
-// Cria uma pool de conexão, várias conexões de uma vez, para evitar erros no banco
+// Cria uma pool de conexao, varias conexoes de uma vez, para evitar erros no banco
 const pool = mysql.createPool({
-    host: process.env.DB_HOST, // Onde o banco está hospedado
-    user: process.env.DB_USER, // Usuário que farà a conexão
-    password: process.env.DB_PASSWORD, // Senha do usuário
-    database: process.env.DB_NAME, // Banco ao qual deseja se conectar,
-    // Se todas conexões estiverem ocupadas, deixa o usuário esperando, sem dar erro
+    host: process.env.DB_HOST, // Onde o banco esta hospedado
+    user: process.env.DB_USER, // Usuario que fará a conexão
+    password: process.env.DB_PASSWORD, // Senha do usuario
+    database: process.env.DB_NAME, // Banco ao qual deseja se conectar
+     // Se todas conexoes estiverem ocupadas, deixa o usuario esperando sem dar erro
     waitForConnections: true, 
-    // Quantidade máxima de conexões ao mesmo tempo
-    connectionLimit: 10,
-    // Máximo de lista de espera
-    queueLimit: 0 // 0 = ilimitado
+    // Quantidade maxima de conexoes ao mesmo tempo
+    connectionLimit: 10, // Limite de conexoes ao mesmo tempo
+    queueLimit: 0 // Sem limite para filas de conexao    
 })
 
-// Exporta as informações do banco, pros models utilizarem
+// Exporta as informacoes do banco, pros models utilizarem
 module.exports = pool;
