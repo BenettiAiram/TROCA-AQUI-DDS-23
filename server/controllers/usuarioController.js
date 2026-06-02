@@ -103,8 +103,19 @@ module.exports = {
         }
         catch (error) {
             console.error("Erro ao cadastrar:", error)
-            res.status(500).render('erro', {mensagem: "Erro ao cadastrar usuario. Tente novamente."})
+            res.status(500).render('erro', {mensagem: "Erro ao cadastrar usuario"})
+        }
+    },
+    // READ - listar usuários
+    listar: async (req, res) => {
+        try {
+            // Se deu certo, mostra a página de usuários
+            const usuarios = await usuarioModel.listarUsuarios()
+            // Renderiza a tela de usuários, passando o objeto c/ a lista completa
+            res.render('usuarios/listar', { usuarios })
+        } catch (error) {
+            // Se deu erro, mostra a tela de erro padrão p/ pessoa
+            res.status(500).render('erro', {mensagem: "Erro ao listar usuarios"})
         }
     }
 }
-

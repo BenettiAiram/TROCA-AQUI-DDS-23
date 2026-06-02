@@ -28,18 +28,18 @@ router.get("/logout", usuarioController.logout)
 router.post("/cadastrar", upload.single('foto'), usuarioController.cadastrar)
 
 //rotas privadas
-//
+// Daqui pra baixo, só se tiver acesso
 router.use(verificarAutenticacao)
 router.use(somenteAdmin)
 
+// CRUD
+// READ
+// Obtem a lista de usuarios
+router.get("/", usuarioController.listar);
 
-// obtem a lista de usuarios
-router.get("/", (req, res) => {
-  res.status(200).render('usuarios/listar')});
+// CREATE - criar usuários
+// Retornar a pagina de cadastro
+router.get("/cadastro", usuarioController.renderizarCadastro);
 
-// retornar a pagina de cadastro
-
-router.get("/cadastro", (req, res) => {
-  res.status(200).render('usuarios/cadastrar')});
 
 module.exports = router

@@ -2,9 +2,54 @@
 <%- include('../partials/header') %>
 
 <!-- MAIN: com o conteúdo da página -->
-<main class="login-container">
-    <h1>Estou na pag /usuarios/listar</h1>
-    
+<main class="container">
+    <h1>Lista de Usuários</h1>
+
+        <!-- Botão para cadastrar novo usuário -->
+        <a href="/usuarios/cadastro" class="btn btn-primary">
+            <i class="fa-solid fa-user-plus"></i> Novo Usuário
+        </a>
+
+        <!-- Tabela c/ lista de usuários -->
+        <table class="table tabela-dados">
+            <!-- Cabeçalho -->
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Perfil</th>
+                    <th style="text-align: center;">Ações</th>
+                </tr>
+            </thead>
+            <!-- Corpo c/ lista -->
+            <tbody>
+                <!-- Loop p/ interagir c/ lista de usuários -->
+                <% usuarios.forEach(function (user) { %>
+                    <tr>
+                        <!-- User = índice da lista de usuários, utilizo as info dele p/ gerar a tabela -->
+                        <td><%= user.id %></td>
+                        <td><%= user.nome %></td>
+                        <td><%= user.email %></td>
+                        <td><%= user.perfil.toUpperCase() %></td>
+                        <!-- Opções de edição e exclusão daquele usuário -->
+                        <td style="text-align: center; white-space: nowrap;">
+                            <!-- Botão de editar -->
+                            <a href="/usuarios/editar/<%= user.id %>" class="btn btn-secondary">
+                                <i class="fa-solid fa-edit"></i> Editar
+                            </a>
+                            <!-- Botão de excluir -->
+                            <form action="/usuarios/deletar/<%= user.id %>" method="post" style="display: inline;" onsubmit="return confirm('Deseja realmente excluir esse usuário?')">
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fa-solid fa-trash"></i> Excluir
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
 </main>
 
 <!-- importa o footer -->

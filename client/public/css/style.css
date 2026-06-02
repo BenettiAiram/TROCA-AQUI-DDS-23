@@ -1,29 +1,24 @@
 /* CRIANDO UM DESING SYSTEM PARA O SISTEMA */
-/* Cores padrao do sistema são: Vermelho, branco e preto */
-
+/* Cores padrão do sistema são: Vermelho, branco e preto */
 /* IMPORTAÇÃO DAS FONTES DO PROJETO */
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-/* CRIAÇÃO DAS VARIAVEIS PARA UTILIZAÇÃO */
-
+/* CRIAÇÃO DAS VÁRIÁVEIS PARA UTILIZAÇÃO */
 :root{
     /* Cores base do sistema */
-    --cor-fundo: #FFFFFF;
+    --cor-fundo: #FFF;
     --cor-texto-principal: #000;
     --cor-texto-inverso: #FFF;
     --cor-destaque: #FF0000;
     --cor-borda: #000;
-    --cor-menu: #000;
+    --cor-menu: #000; 
 
     /* outras configurações */
     --radius-padrao: 10px;
     --fonte-principal: "Google Sans", sans-serif;
-
-
-
 }
 
-/* ESTILOS GLOBAIS E FOOTER FIXO LA EM BAIXO SEMPRE */
+/* ESTILOS GLOBAIS E FOOTER FIXO LÁ EM BAIXO SEMPRE */
 
 body{
     background-color: var(--cor-fundo);
@@ -31,14 +26,13 @@ body{
     font-family: var(--fonte-principal);
     margin: 0;
     padding: 0;
-    /* FLEX NAS PAGINAS PARA FORCAAR O FOOTER PRO CHAO */
+    /* FLEX NAS PÁGINAS PARA FORÇAR O FOOTER PRO CHÃO */
     display: flex;
     flex-direction: column;
-    min-height: 100vh;  /*Forca a pagina a ter 100% de altura */
-
+    min-height: 100vh; /* FORÇA A PÁGINA A TER 100% DE ALTURA */
 }
 
-/* Classe para o rodape */
+/* Classe para o rodapé */
 .footer-sistema{
     margin-top: auto;
     text-align: center;
@@ -47,8 +41,8 @@ body{
 }
 
 /* CONFIGURAÇÕES DE CABEÇALHO */
-/* Class do cabecalho geral */
-.header-sistema{
+/* Class do cabeçalho geral */
+.header-sistema {
     background-color: var(--cor-menu);
     color: var(--cor-texto-inverso);
     padding: 15px 30px;
@@ -57,21 +51,20 @@ body{
     align-items: center;
     border-bottom: 5px solid var(--cor-destaque);
 }
-
-/* Texto do cabecalho */
-.header-sistema h2{
-    margin: 0;
+/* Texto do cabeçalho */
+.header-sistema h2 {
+    margin:0;
     letter-spacing: 2px;
 }
-
 /* Apenas o menu */
 .nav-menu{
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 20px
 }
 
 /* CAIXA PRINCIPAL DO MAIN */
+/* estilo apenas para a página de login */
 .login-container{
     display: flex;
     justify-content: center;
@@ -79,8 +72,7 @@ body{
     flex-grow: 1;
     padding: 20px;
 }
-
-/* estilo para as demais paginas */
+/* estilo para as demais páginas */
 .container{
     width: 100%;
     max-width: 1200px;
@@ -88,9 +80,9 @@ body{
     padding: 20px;
 }
 
-/* PERSONALIZAÇÃO DOS BOTÕES E INPUTS */
-/* inputs dos formularios */
 
+/* PERSONALIZAÇÃO DOS BOTÕES E INPUTS */
+/* inputs dos formulários */
 .form-control{
     width: 100%;
     padding: 12px 8px;
@@ -99,8 +91,7 @@ body{
     color: var(--cor-texto-principal);
     margin-bottom: 15px;
     border-radius: var(--radius-padrao);
-    font-size: 16px;
-
+    font-size: 16px; 
 }
 
 /* mudanças ao clicar no input */
@@ -109,14 +100,14 @@ body{
     border-color: var(--cor-destaque);
 }
 
-/*  texto de apoio */
+/* texto de apoio */
 label{
     font-weight: bold;
     font-size: 20px;
 }
 
-/*  CSS DOS BOTOES */
-btn{
+/* CSS DOS BOTÕES */
+.btn{
     background-color: var(--cor-texto-principal);
     color: var(--cor-texto-inverso);
     border: 2px solid var(--cor-borda);
@@ -125,20 +116,18 @@ btn{
     cursor: pointer;
     border-radius: var(--radius-padrao);
     text-transform: uppercase;
-    transition: all 0.4 ease;
+    transition: all 0.4s ease;
     text-decoration: none;
     display: inline-block;
 }
 
-/* botao em destaque */
+/* botão em destaque */
 .btn:hover{
     background-color: var(--cor-destaque);
     border-color: var(--cor-destaque);
-
 }
 
 /* CAIXINHA DE IMAGEM */
-
 .preview-container{
     margin-top: 10px;
     border: 1px solid var(--cor-destaque);
@@ -152,9 +141,26 @@ btn{
 .preview-container img{
     max-width: 100%;
     max-height: 250px;
-    object-fit: contain; /* Ajusta para nao distorcer a imagem */
+    object-fit: contain; /* Ajusta pra não distorcer a imagem*/
 }
-
-
-
-
+/* Formatação das tabelas */
+.tabela-dados{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--cor-fundo);
+    margin-top: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 6px lightgray;
+}
+.tabela-dados th{
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-principal);
+    padding: 15px;
+    border: 1px solid var(--cor-borda);
+    text-align: left;
+}
+.tabela-dados td{
+    padding: 15px;
+    border: 1px solid var(--cor-borda);
+    vertical-align: middle;
+}
